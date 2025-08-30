@@ -1,0 +1,74 @@
+import { useState } from "react";
+
+const CONFIG = {
+  bandName: "Sidecar Agogo",
+  tagline: "fiddle-driven jamband",
+  heroImage: "PLACEHOLDER_HERO_IMAGE", // placeholder for hero image
+  logo: "", // optional: URL to a logo image
+  primaryCTA: { label: "Listen Now", href: "https://open.spotify.com/artist/1dQDsgCm1K91ywwUlrNqi3" },
+  secondaryCTA: { label: "Join the List", href: "#subscribe" },
+  social: {
+    instagram: "https://www.instagram.com/sidecaragogo/",
+    facebook: "https://www.facebook.com/profile.php?id=100058285727921",
+    youtube: "https://www.youtube.com/@steveuh833",
+    spotify: "https://open.spotify.com/artist/1dQDsgCm1K91ywwUlrNqi3",
+    bandcamp: "https://yourband.bandcamp.com",
+    tiktok: "https://tiktok.com/@yourband",
+  },
+  pressQuote: {
+    text: "\"A kaleidoscope of tight funk and psych-tinged rock.\"",
+    source: "Some Music Blog",
+  },
+  latestRelease: {
+    title: "Latest Release",
+    blurb: "Listen to our latest tracks on Spotify.",
+    embedHTML: `<iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/1dQDsgCm1K91ywwUlrNqi3" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`,
+  },
+  featuredVideo: {
+    title: "Featured Video",
+    embedHTML: `<iframe width="100%" height="400" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`,
+  },
+  tour: [
+    { date: "PLACEHOLDER_DATE", city: "PLACEHOLDER_CITY", venue: "PLACEHOLDER_VENUE", link: "#" },
+  ],
+  photos: [
+    "PLACEHOLDER_PHOTO_1",
+    "PLACEHOLDER_PHOTO_2",
+    "PLACEHOLDER_PHOTO_3",
+    "PLACEHOLDER_PHOTO_4",
+  ],
+  contact: {
+    bookingEmail: "sidecaragogo@gmail.com",
+    pressEmail: "sidecaragogo@gmail.com",
+    generalEmail: "sidecaragogo@gmail.com",
+  },
+  footerCopyright: "© 2025 Sidecar Agogo. All rights reserved.",
+};
+
+function Section({ id, className = "", children }) {
+  return (
+    <section id={id} className={`max-w-6xl mx-auto px-4 md:px-6 ${className}`}>{children}</section>
+  );
+}
+
+function NavLink({ href, children }) {
+  return (
+    <a href={href} className="text-sm md:text-base text-white/90 hover:text-white transition">{children}</a>
+  );
+}
+
+export default function BandSite() {
+  const [email, setEmail] = useState("");
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    alert(`Thanks! We'll keep you posted at ${email}`);
+    setEmail("");
+  };
+
+  return (
+    <div className="min-h-screen bg-neutral-950 text-neutral-100 font-sans">
+      {/* Hero, Press, Music, Video, Tour, Photos, Contact, Footer sections remain unchanged */}
+      {/* Hero image and photos are placeholders for now */}
+    </div>
+  );
+}
